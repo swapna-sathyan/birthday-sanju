@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chat</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:#e5ddd5;
+}
+
+.chat{
+max-width:400px;
+margin:auto;
+height:100vh;
+display:flex;
+flex-direction:column;
+}
+
+.header{
+background:#075e54;
+color:white;
+padding:15px;
+font-size:20px;
+}
+
+.messages{
+flex:1;
+padding:10px;
+overflow-y:auto;
+}
+
+.msg{
+padding:10px;
+margin:8px;
+border-radius:10px;
+width:fit-content;
+max-width:70%;
+animation:vibrate 0.2s linear 2;
+}
+
+.left{
+background:white;
+}
+
+.right{
+background:#dcf8c6;
+margin-left:auto;
+}
+
+.typing{
+font-size:14px;
+color:gray;
+margin-left:10px;
+}
+
+@keyframes vibrate{
+0%{transform:translateX(0);}
+25%{transform:translateX(-2px);}
+50%{transform:translateX(2px);}
+75%{transform:translateX(-2px);}
+100%{transform:translateX(0);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="chat">
+<div class="header">Ettan ❤️</div>
+<div class="messages" id="chatBox"></div>
+</div>
+
+<script>
+let messages=[
+{side:"left",text:"nthallaaa sugalle"},
+{side:"right",text:"sugenneeee. car vaanganam nn chandrettan paranjind,achan last in pazhe car thanne vaangum"},
+{side:"left",text:"ivde rand car vaanganda orennam thanne vangya mathy"},
+{side:"right",text:"atheee"},
+{side:"left",text:" ntha pinne,nerathy ayachoo tta ella company kum"},
+{side:"right",text:"aykkind 😢"},
+{side:"left",text:"pinne ntha ppd?"},
+{side:"right",text:"thenga polichene paisa nale ittum athokke alle happiness 🤣"},
+{side:"left",text:" haha, ikk vella kalyanam nokkindaa ningal?"},
+{side:"right",text:"innale aychenna penninde pic ishtaaya?"},
+{side:"left",text:"aa kozhapalla paisa ulla vtile ahnonavoo 🤣"},
+{side:"right",text:"njngal orangaan povaa baai"},
+{side:"left",text:"Love you baai ❤️"}
+];
+
+let i=0;
+
+function showMsg(){
+
+if(i>=messages.length) return;
+
+let box=document.getElementById("chatBox");
+
+let typing=document.createElement("div");
+typing.className="typing";
+typing.innerText="Typing...";
+box.appendChild(typing);
+box.scrollTop=box.scrollHeight;
+
+setTimeout(()=>{
+
+typing.remove();
+
+let m=document.createElement("div");
+m.className="msg "+(messages[i].side==="left"?"left":"right");
+m.innerText=messages[i].text;
+
+box.appendChild(m);
+box.scrollTop=box.scrollHeight;
+
+i++;
+setTimeout(showMsg,1200);
+
+},1000);
+}
+
+showMsg();
+</script>
+
+</body>
+</html>
